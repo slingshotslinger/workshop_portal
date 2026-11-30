@@ -1,36 +1,69 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ workshop.title }} | Campus Workshop Portal{% endblock %}
+{% block title %}{{ workshop.title }} | Workshop Portal{% endblock %}
 
 {% block content %}
-<div class="card form-card">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
-        <h1 class="card-title" style="font-size: 1.5rem;">{{ workshop.title }}</h1>
-        <span class="badge badge-{{ workshop.status }}">{{ workshop.get_status_display }}</span>
-    </div>
+<div class="section">
+    <div class="container">
+        <div class="card-single">
+            <!-- Header -->
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border);">
+                <div>
+                    <p style="font-size:0.8rem; font-weight:600; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:0.4rem;">Workshop Detail</p>
+                    <h1 style="font-size:clamp(1.4rem,3vw,2rem); font-weight:800; letter-spacing:-0.025em; color:var(--text);">{{ workshop.title }}</h1>
+                </div>
+                <span class="badge badge-{{ workshop.status }}" style="flex-shrink:0; margin-top:0.4rem;">{{ workshop.get_status_display }}</span>
+            </div>
 
-    <ul class="meta-list" style="font-size: 0.96rem;">
-        <li><strong>Speaker:</strong> {{ workshop.speaker_name }} ({{ workshop.speaker_email }})</li>
-        <li><strong>Session Date:</strong> {{ workshop.session_date|date:"F d, Y" }}</li>
-        <li><strong>Time:</strong> {{ workshop.start_time|time:"H:i" }} &ndash; {{ workshop.end_time|time:"H:i" }} ({{ workshop.duration_hours }} hrs)</li>
-        <li><strong>Venue:</strong> {{ workshop.venue }}</li>
-        <li><strong>Seat Limit:</strong> {{ workshop.seat_limit }}</li>
-        {% if workshop.created_by %}
-            <li><strong>Coordinator:</strong> {{ workshop.created_by.username }}</li>
-        {% endif %}
-    </ul>
+            <!-- Info Grid -->
+            <div class="info-grid">
+                <div class="info-cell">
+                    <span class="label">Speaker</span>
+                    <span class="value">{{ workshop.speaker_name }}</span>
+                </div>
+                <div class="info-cell">
+                    <span class="label">Contact</span>
+                    <span class="value" style="font-size:0.88rem;">{{ workshop.speaker_email }}</span>
+                </div>
+                <div class="info-cell">
+                    <span class="label">Session Date</span>
+                    <span class="value">{{ workshop.session_date|date:"F d, Y" }}</span>
+                </div>
+                <div class="info-cell">
+                    <span class="label">Time</span>
+                    <span class="value">{{ workshop.start_time|time:"H:i" }} – {{ workshop.end_time|time:"H:i" }} <span style="font-weight:400; font-size:0.84rem; color:var(--text-muted);">({{ workshop.duration_hours }}h)</span></span>
+                </div>
+                <div class="info-cell">
+                    <span class="label">Venue</span>
+                    <span class="value">{{ workshop.venue }}</span>
+                </div>
+                <div class="info-cell">
+                    <span class="label">Seat Limit</span>
+                    <span class="value">{{ workshop.seat_limit }} seats</span>
+                </div>
+                {% if workshop.created_by %}
+                <div class="info-cell">
+                    <span class="label">Coordinator</span>
+                    <span class="value">{{ workshop.created_by.username }}</span>
+                </div>
+                {% endif %}
+            </div>
 
-    <div style="margin: 1.25rem 0; padding-top: 1rem; border-top: 1px solid var(--border-light);">
-        <h2 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--primary);">Workshop Description</h2>
-        <p>{{ workshop.description|linebreaksbr }}</p>
-    </div>
+            <!-- Description -->
+            <div style="margin:1.5rem 0;">
+                <h2 style="font-size:0.875rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.75rem;">Description</h2>
+                <p style="font-size:0.95rem; line-height:1.75; color:var(--text-mid);">{{ workshop.description|linebreaksbr }}</p>
+            </div>
 
-    <div class="card-actions">
-        <a href="{% url 'workshops:workshop_list' %}" class="btn btn-secondary">&larr; Back to Workshops</a>
-        {% if user.is_authenticated %}
-            <a href="{% url 'workshops:workshop_update' workshop.pk %}" class="btn btn-primary">Edit Workshop</a>
-            <a href="{% url 'workshops:workshop_delete' workshop.pk %}" class="btn btn-danger">Delete Workshop</a>
-        {% endif %}
+            <!-- Actions -->
+            <div class="card-actions" style="padding-top:1.25rem; border-top:1px solid var(--border);">
+                <a href="{% url 'workshops:workshop_list' %}" class="btn btn-secondary">&larr; All Workshops</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'workshops:workshop_update' workshop.pk %}" class="btn btn-primary">Edit Workshop</a>
+                    <a href="{% url 'workshops:workshop_delete' workshop.pk %}" class="btn btn-danger">Delete</a>
+                {% endif %}
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}

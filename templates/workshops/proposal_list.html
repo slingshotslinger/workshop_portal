@@ -1,36 +1,49 @@
 {% extends 'base.html' %}
-
-{% block title %}Workshop Proposals | Campus Workshop Portal{% endblock %}
-
+{% block title %}Workshop Proposals | Portal{% endblock %}
 {% block content %}
-<div class="page-header">
-    <div>
-        <h1>Submitted Workshop Proposals</h1>
-        <p class="subtitle">Track proposed sessions awaiting coordinator review</p>
-    </div>
-    <a href="{% url 'workshops:proposal_create' %}" class="btn btn-primary">+ Submit Proposal</a>
-</div>
-
-{% if page_obj.object_list %}
-    {% for proposal in page_obj %}
-        <article class="card">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
-                <h2 class="card-title">{{ proposal.proposed_title }}</h2>
-                <span class="badge badge-{{ proposal.status }}">{{ proposal.get_status_display }}</span>
+<section class="hero" style="padding: clamp(2rem,4vw,3rem) 0;">
+    <div class="container">
+        <div class="hero-inner">
+            <span class="hero-eyebrow">Open Submissions</span>
+            <h1>Workshop <span>Proposals</span></h1>
+            <p class="hero-sub">Proposals submitted by faculty and students awaiting coordinator review and scheduling.</p>
+            <div class="hero-cta">
+                <a href="{% url 'workshops:proposal_create' %}" class="btn btn-primary">+ Submit New Proposal</a>
             </div>
-            <ul class="meta-list">
-                <li><strong>Speaker:</strong> {{ proposal.speaker_name }} ({{ proposal.speaker_email }})</li>
-                <li><strong>Proposed Date:</strong> {{ proposal.proposed_date|date:"M d, Y" }} &bull; <strong>Duration:</strong> {{ proposal.duration_hours }} hrs</li>
-                <li><strong>Venue:</strong> {{ proposal.venue }} &bull; <strong>Expected Seats:</strong> {{ proposal.expected_seats }}</li>
-            </ul>
-            <p>{{ proposal.description }}</p>
-        </article>
-    {% endfor %}
-
-    {% include 'includes/pagination.html' %}
-{% else %}
-    <div class="card">
-        <p>No workshop proposals have been submitted yet.</p>
+        </div>
     </div>
-{% endif %}
+</section>
+
+<div class="section">
+    <div class="container">
+        {% if page_obj.object_list %}
+            {% for proposal in page_obj %}
+                <div class="card" style="margin-bottom:1rem; flex-direction:row; flex-wrap:wrap; gap:1rem;">
+                    <div style="flex:1; min-width:200px;">
+                        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem;">
+                            <h2 style="font-size:1.05rem; font-weight:700; color:var(--text);">{{ proposal.proposed_title }}</h2>
+                            <span class="badge badge-{{ proposal.status }}">{{ proposal.get_status_display }}</span>
+                        </div>
+                        <div class="meta-row">
+                            <span>👤 {{ proposal.speaker_name }}</span>
+                            <span>📅 {{ proposal.proposed_date|date:"M d, Y" }}</span>
+                            <span>⏱ {{ proposal.duration_hours }}h</span>
+                            <span>📍 {{ proposal.venue }}</span>
+                            <span>🪑 {{ proposal.expected_seats }} expected</span>
+                        </div>
+                        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.5rem; line-height:1.6;">{{ proposal.description }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+            {% include 'includes/pagination.html' %}
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h3>No proposals yet</h3>
+                <p>Be the first to propose a workshop or seminar session for the department.</p>
+                <a href="{% url 'workshops:proposal_create' %}" class="btn btn-primary">Submit a Proposal</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}
