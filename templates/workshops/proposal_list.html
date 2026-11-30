@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Workshop Proposals | Campus Workshop Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Submitted Workshop Proposals</h1>
+        <p class="subtitle">Track proposed sessions awaiting coordinator review</p>
+    </div>
+    <a href="{% url 'workshops:proposal_create' %}" class="btn btn-primary">+ Submit Proposal</a>
+</div>
+
+{% if page_obj.object_list %}
+    {% for proposal in page_obj %}
+        <article class="card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
+                <h2 class="card-title">{{ proposal.proposed_title }}</h2>
+                <span class="badge badge-{{ proposal.status }}">{{ proposal.get_status_display }}</span>
+            </div>
+            <ul class="meta-list">
+                <li><strong>Speaker:</strong> {{ proposal.speaker_name }} ({{ proposal.speaker_email }})</li>
+                <li><strong>Proposed Date:</strong> {{ proposal.proposed_date|date:"M d, Y" }} &bull; <strong>Duration:</strong> {{ proposal.duration_hours }} hrs</li>
+                <li><strong>Venue:</strong> {{ proposal.venue }} &bull; <strong>Expected Seats:</strong> {{ proposal.expected_seats }}</li>
+            </ul>
+            <p>{{ proposal.description }}</p>
+        </article>
+    {% endfor %}
+
+    {% include 'includes/pagination.html' %}
+{% else %}
+    <div class="card">
+        <p>No workshop proposals have been submitted yet.</p>
+    </div>
+{% endif %}
+{% endblock %}

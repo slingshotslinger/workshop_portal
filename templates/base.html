@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Campus Workshop Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="{% url 'workshops:workshop_list' %}" class="brand">CS Workshop &amp; Speaker Portal</a>
+            <nav class="nav-links">
+                <a href="{% url 'workshops:workshop_list' %}">Workshops</a>
+                <a href="{% url 'workshops:proposal_list' %}">Proposals</a>
+                <a href="{% url 'workshops:proposal_create' %}">Submit Proposal</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'workshops:workshop_create' %}">+ Add Workshop</a>
+                    <a href="{% url 'accounts:profile' %}">
+                        {% if user.profile.profile_image %}
+                            <img src="{{ user.profile.profile_image.url }}" alt="{{ user.username }}" class="nav-avatar">
+                        {% endif %}
+                        {{ user.username }}
+                    </a>
+                    <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-link-nav">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">Login</a>
+                    <a href="{% url 'accounts:signup' %}">Sign Up</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            Postgraduate Computer Science Department &mdash; Workshop &amp; Speaker Portal
+        </div>
+    </footer>
+
+    <script src="{% static 'js/validation.js' %}"></script>
+</body>
+</html>
