@@ -33,7 +33,13 @@ def signup_view(request):
     else:
         form = SignupForm()
 
-    return render(request, 'accounts/signup.html', {'form': form})
+    feature_points = [
+        'Manage workshops',
+        'Submit proposals',
+        'Upload profile photo',
+        'Track sessions',
+    ]
+    return render(request, 'accounts/signup.html', {'form': form, 'feature_points': feature_points})
 
 
 class PortalLoginView(LoginView):
